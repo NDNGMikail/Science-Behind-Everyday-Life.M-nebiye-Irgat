@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Why does ice float on water? | Science Project</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #0f172a;
+            color: #f8fafc;
+        }
+
+        /* YENİ: En Üst Bilgi Alanı (Header) */
+        .top-header {
+            text-align: center;
+            padding: 20px 10px;
+            background-color: #0b1329;
+            border-bottom: 1px solid #334155;
+        }
+
+        .top-header p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        /* Giriş Ekranı */
+        .hero-section {
+            height: 35vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-bottom: 2px solid #334155;
+        }
+
+        .hero-section h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        /* RGB Yazı Efekti */
+        .rgb-text {
+            background: linear-gradient(to right, #ff0000, #ff7f00, #ffff00, #00ff00, #0000ff, #4b0082, #8b00ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 400% 400%;
+            animation: rgb-glow 5s linear infinite;
+            font-weight: bold;
+        }
+
+        @keyframes rgb-glow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Bölüm Başlıkları */
+        .section-title {
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        /* Kartların Sol Üstündeki Numaralar */
+        .card-number {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.2rem;
+            color: white;
+            z-index: 10;
+            transition: all 0.3s ease;
+        }
+
+        .num-1 { background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%); box-shadow: 0 4px 10px rgba(14, 165, 233, 0.4); }
+        .num-2 { background: linear-gradient(135deg, #a855f7 0%, #6b21a8 100%); box-shadow: 0 4px 10px rgba(168, 85, 247, 0.4); }
+        .num-3 { background: linear-gradient(135deg, #ec4899 0%, #be185d 100%); box-shadow: 0 4px 10px rgba(236, 72, 153, 0.4); }
+        .num-4 { background: linear-gradient(135deg, #10b981 0%, #047857 100%); box-shadow: 0 4px 10px rgba(16, 185, 129, 0.4); }
+        .num-5 { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.4); }
+        .num-6 { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.4); }
+
+        /* Students Bölümü */
+        .students-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        .students-grid {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 25px;
+        }
+
+        .student-tag {
+            background-color: #1e293b;
+            border: 1px solid #334155;
+            padding: 10px 18px;
+            border-radius: 30px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #e2e8f0;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .student-tag:hover {
+            transform: translateY(-3px);
+            border-color: #38bdf8;
+            box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+            background-color: #0f172a;
+            color: #38bdf8;
+        }
+
+        /* 1. BÖLÜM: Observations */
+        .observations-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px;
+            border-top: 1px solid #334155;
+        }
+
+        .cards-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .observation-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1 1 calc(33.333% - 25px); 
+            min-width: 320px;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        .observation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
+            border-color: #475569;
+        }
+
+        .observation-card:hover .card-number {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .observation-card img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            background-color: #0b0f19;
+            display: block;
+        }
+
+        .observation-text {
+            padding: 25px;
+            text-align: left;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+            background-color: #1e293b;
+            border-top: 1px solid #334155;
+            flex-grow: 1;
+        }
+
+        /* 2. BÖLÜM: What People Think / What Science Says */
+        .science-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 50px 20px 50px 20px;
+            border-top: 1px solid #334155;
+        }
+
+        .text-cards-container {
+            display: flex;
+            gap: 25px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .text-only-card {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            border: 1px solid #334155;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            flex: 1 1 calc(33.333% - 25px);
+            min-width: 320px;
+            max-width: 420px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            position: relative;
+            padding-top: 65px;
+        }
+
+        .text-only-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(168, 85, 247, 0.3);
+            border-color: #4b5563;
+        }
+
+        .text-only-card:hover .card-number {
+            transform: scale(1.1) rotate(-5deg);
+        }
+
+        .author-tag {
+            display: block;
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .card-p {
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #cbd5e1;
+        }
+
+        /* ORTAK LİSTE STİLLERİ */
+        .list-section {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 50px 20px 50px 20px;
+            border-top: 1px solid #334155;
+        }
+
+        .expl-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .expl-item {
+            background-color: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            border: 1px solid #334155;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .icon-box {
+            width: 55px;
+            height: 55px;
+            min-width: 55px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.4s ease;
+        }
+
+        .item-7 .icon-box { background: linear-gradient(135deg, #ef4444 0%, #b91c1c 100%); box-shadow: 0 4px 10px rgba(239, 68, 68, 0.3); }
+        .item-8 .icon-box { background: linear-gradient(135deg, #f59e0b 0%, #b45309 100%); box-shadow: 0 4px 10px rgba(245, 158, 11, 0.3); }
+        .item-9 .icon-box { background: linear-gradient(135deg, #0ea5e9 0%, #1d4ed8 100%); box-shadow: 0 4px 10px rgba(14, 165, 233, 0.3); }
+        .item-10 .icon-box { background: linear-gradient(135deg, #8b5cf6 0%, #5b21b6 100%); box-shadow: 0 4px 10px rgba(139, 92, 246, 0.3); }
+
+        .expl-content {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            width: 100%;
+        }
+
+        .expl-content strong {
+            font-size: 1.15rem;
+            color: #f8fafc;
+            transition: color 0.3s ease;
+        }
+
+        .expl-content p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+            margin-top: 5px;
+        }
+
+        .expl-img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            margin-top: 15px;
+            border: 1px solid #475569;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        }
+
+        .expl-item:hover {
+            transform: translateX(15px);
+            background-color: #24324d;
+        }
+
+        .item-7:hover { border-color: #ef4444; box-shadow: 0 5px 15px rgba(239, 68, 68, 0.15); }
+        .item-8:hover { border-color: #f59e0b; box-shadow: 0 5px 15px rgba(245, 158, 11, 0.15); }
+        .item-9:hover { border-color: #0ea5e9; box-shadow: 0 5px 15px rgba(14, 165, 233, 0.15); }
+        .item-10:hover { border-color: #8b5cf6; box-shadow: 0 5px 15px rgba(139, 92, 246, 0.15); }
+
+        .expl-item:hover .icon-box {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        /* Alt Bilgi Alanı (Footer) */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #334155;
+            background-color: #0b1329;
+        }
+
+        .footer p {
+            font-size: 1rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @media (max-width: 600px) {
+            .hero-section h1 { font-size: 2rem; }
+            .section-title { font-size: 1.8rem; }
+            .expl-item { flex-direction: column; align-items: flex-start; }
+            .expl-item:hover { transform: translateY(-5px) translateX(0); }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-header">
+        <p class="rgb-text">BY ABDURRAHMAN KARTAL AND MİKAİL KELEŞ</p>
+    </div>
+
+    <div class="hero-section">
+        <h1>Why does ice float on water?</h1>
+    </div>
+
+    <div class="students-section">
+        <h2 class="section-title rgb-text">STUDENTS</h2>
+        <div class="students-grid">
+            <div class="student-tag">HALİME ENESLER</div>
+            <div class="student-tag">ABDURRAHMAN ENESLER</div>
+            <div class="student-tag">AYBARS TUNÇ</div>
+            <div class="student-tag">METEHAN AR</div>
+            <div class="student-tag">EMRE TUNÇ</div>
+            <div class="student-tag">ZÜMRA GEÇİT</div>
+            <div class="student-tag">SEDEN SAL</div>
+            <div class="student-tag">SELİN SAL</div>
+            <div class="student-tag">Emine İnci Egemen</div>
+            <div class="student-tag">Esilasu Dölek</div>
+            <div class="student-tag">Saliha Öktem</div>
+            <div class="student-tag">HAYRUNNİSA ENESLER</div>
+            <div class="student-tag">Rocío Barranco</div>
+            <div class="student-tag">Cristina Belmonte</div>
+            <div class="student-tag">Ainhoa Blanca</div>
+            <div class="student-tag">Borislav Ivanov</div>
+            <div class="student-tag">Valeria Fernández</div>
+            <div class="student-tag">Ana Joshevska</div>
+            <div class="student-tag">Leona Azemovska</div>
+            <div class="student-tag">Jana Drogrishka</div>
+            <div class="student-tag">Hayrunnisa Gül</div>
+            <div class="student-tag">Eren Görgün</div>
+        </div>
+    </div>
+
+    <div class="observations-section">
+        <h2 class="section-title rgb-text">OBSERVATIONS</h2>
+
+        <div class="cards-container">
+            <div class="observation-card">
+                <div class="card-number num-1">1</div>
+                <img src="https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/5266791757/720c8c34939082c0bf3ea9d9aab511dc/ChatGPT_Image_5_Mar_2026_15_30_41.png?token=26GPjSnu0r5eq_c2BIGMiNg88q6046SkDYwtI8sXVBvSEGG5vFccRW5HQuPdRdVF9x3UBT-CuKDG96uhL5s_fOTURk_J0Ea3dVJ8xhvx9BxcAFaxJvSAYadJ7dpjj6xkWvoEnUFJFfCdwdl6T94JHwTfuN4M0oD6D4zr4-rwkfA6VpXpgIGCE7WkC68ZrA6yb22UpVhXjnUd0tjRrZ6iT5SPybv-ogMUVCiy72ZVrqBINPY65jVKKPcU8TKw37fb12GL9FeDdbiJ1RdXlePVDA==" alt="Observation by Aybars">
+                <div class="observation-text">
+                    <span class="author-tag rgb-text">By Aybars / TOBB</span>
+                    When we placed an ice cube in a glass of water, we observed that the ice floated on the surface instead of sinking. Part of the ice cube stayed above the water while the rest remained under the water. After a while, the ice slowly started to melt and became smaller. During the experiment, we noticed that the water level did not change significantly. This observation shows that ice is less dense than liquid water, which is why it floats.
+                </div>
+            </div>
+
+            <div class="observation-card">
+                <div class="card-number num-2">2</div>
+                <img src="https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/5278535697/4d6470181af8273320fae0b2dd679737/IMG_4418.jpeg?token=26GPjSnu0r5eq_c2BIGMiNg88q6046SkDYwtI8sXVBvSEGG5vFccRW5HQuPdRdVF9x3UBT-CuKDG96uhL5s_fOTURk_J0Ea3dVJ8xhvx9By6jhLSRWsgbLtx7h7cositpMH-uvrWSahUTQzTyzT7XCPsPsYm3QINK23EOZCJ3jjm0vUxuhLZQbflSNfC_7euXRFi30duz5aMnLG5MComDZ5DZiAiCCPpg3fps2CEfWL8j5tkdrShQH5maLtHd59T" alt="Observation by SelinSAL">
+                <div class="observation-text">
+                    <span class="author-tag rgb-text">By SelinSAL</span>
+                    We put a few cubes of ice in a container filled with water. The ice floated on the water instead of sinking into the water. However, as time passed, the ice began to melt and although they melted, the amount of water did not change. In this experiment, it is clearly seen that the ice floats in the water. Finally, we came to this; the density of ice is less than the density of water. That's why the ice floats in the water.
+                </div>
+            </div>
+
+            <div class="observation-card">
+                <div class="card-number num-3">3</div>
+                <img src="https://padlet-artifacts.storage.googleapis.com/c47ec2106c4e95f15582563318c4f92d539bdaf5/d5c5603349b85792b6fca4ba15c6a355-h-59ded68a190f84d943fb0677cdb17a47.jpg" alt="Observation by Valeria">
+                <div class="observation-text">
+                    <span class="author-tag rgb-text">By Valeria</span>
+                    I put ice in a glass of water, and it floated on top. It did not sink to the bottom and only a small part of the ice stayed above the water, most was below. When the ice melted, the water level did not change much. That was because ice is lighter (less dense) than water. When water freezes, molecules form an open structure with more space and this makes ice take up more volume, so it floats.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="science-section">
+        <h2 class="section-title rgb-text">What People Think / What Science Says</h2>
+
+        <div class="text-cards-container">
+            <div class="text-only-card">
+                <div class="card-number num-4">4</div>
+                <span class="author-tag rgb-text">By Zümra & Esra Yozcu / TOBB Fen Lisesi</span>
+                <div class="card-p">
+                    I asked some people why ice floats on water. Some people said it floats because ice is lighter than water. Others said it is because ice is cold. But the scientific reason is density. When water freezes, its molecules move farther apart and the ice takes more space. This makes ice less dense than water, so it floats on the surface.
+                </div>
+            </div>
+
+            <div class="text-only-card">
+                <div class="card-number num-5">5</div>
+                <span class="author-tag rgb-text">By Ana Joshevska</span>
+                <div class="card-p">
+                    I asked some people why ice floats on water. Some people said it is because ice is lighter than water. Others thought it floats because it is cold and solid. However, the scientific reason is density. When water freezes, its molecules spread out and take more space. This makes ice less dense than liquid water. Because of this, ice floats on the surface of water.
+                </div>
+            </div>
+
+            <div class="text-only-card">
+                <div class="card-number num-6">6</div>
+                <span class="author-tag rgb-text">By Jana</span>
+                <div class="card-p">
+                    When I asked people this question, most of them said that ice floats because it is lighter than water or because it contains air inside. Some also thought that cold things float more easily or that freezing changes the weight of water. The real reason ice floats on water is because of its density. When water freezes, its molecules form a special structure due to hydrogen bonding. This structure spreads the molecules farther apart than in liquid water. Because the molecules are farther apart, ice takes up more space but has the same mass. This makes its Density lower than that of liquid water. Since substances with lower density float on substances with higher density, ice floats on water.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="list-section">
+        <h2 class="section-title rgb-text">Simple Scientific Explanations</h2>
+
+        <ul class="expl-list">
+            <li class="expl-item item-7">
+                <div class="icon-box">7</div>
+                <div class="expl-content">
+                    <span class="author-tag rgb-text">By Hayrunnisa Gül / Esra YOZCU / TOBB Fen Lisesi</span>
+                    <p>Water and ice have different densities. Since the density of water is greater than the density of ice, ice floats on water.</p>
+                </div>
+            </li>
+
+            <li class="expl-item item-8">
+                <div class="icon-box">8</div>
+                <div class="expl-content">
+                    <span class="author-tag rgb-text">By Emre Tunç / Esra Yozcu / Tobb Fen Lisesi</span>
+                    <p>Ice floats on water because it is lighter than water. When water freezes, the water molecules move slower and spread out. This makes ice take up more space and become less dense than liquid water. Because it is lighter, ice stays on top of the water instead of sinking.</p>
+                </div>
+            </li>
+
+            <li class="expl-item item-9">
+                <div class="icon-box">9</div>
+                <div class="expl-content">
+                    <span class="author-tag rgb-text">By Cristina Belmonte / MÜNEBİYE IRGAT / IES Fuente de la Peña</span>
+                    <p>Ice floats on water because it is approximately 9% less dense than liquid water, a unique property caused by the expansion of water molecules when they freeze. As water cools below and turns to ice, hydrogen bonds lock the molecules into a rigid, open crystal lattice structure that takes up more space than in liquid form.</p>
+                    <img src="https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/5296103319/7e5d6fd94cf0f3fe3880892ffad82501/JP5cUtByFWE5DubVAtNK4W_1600_80.jpg?token=26GPjSnu0r5eq_c2BIGMiNg88q6046SkDYwtI8sXVBvSEGG5vFccRW5HQuPdRdVF9x3UBT-CuKDG96uhL5s_fOTURk_J0Ea3dVJ8xhvx9Bzfp2fXaK7a2lIRpD8570gehTr_DQ0a1Xs3Pd8YMXgg6Gc01mMqF-Ri0hRRi5FAz4Wy2u_IwuLT9KiWH9PY_7IaTy68pqlSN86CdClxtLfrSYad2CPpW4VWvHYGnIj0llngE2vIf_eC5vUHSNW9Maq6EceK2yeWBafKDyVNjULxuw==" alt="Molecular structure of ice" class="expl-img">
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="list-section">
+        <h2 class="section-title rgb-text">Daily Life Connection</h2>
+
+        <ul class="expl-list">
+            <li class="expl-item item-10">
+                <div class="icon-box">10</div>
+                <div class="expl-content">
+                    <span class="author-tag rgb-text">By Esilasu Dölek / TOBB Fen Lisesi</span>
+                    <p>Ice floats on water because it is less dense than liquid water. In winter, water freezes from the surface, not from the bottom. The ice layer on top protects the water below from freezing completely. This allows fish and other aquatic organisms to survive during winter.</p>
+                    <img src="https://u1.padletusercontent.com/uploads/padlet-uploads-usc1/5292397351/7d5241d92dbfdbf427d1587889a93e06/file_0000000033fc7243b206a66d813c2b78.png?token=26GPjSnu0r5eq_c2BIGMiNg88q6046SkDYwtI8sXVBvSEGG5vFccRW5HQuPdRdVF9x3UBT-CuKDG96uhL5s_fOTURk_J0Ea3dVJ8xhvx9ByBJmVkG6hGpq2M7O-aTsH4mqt7HqcONnnohPHco4R8LltNo8fpvoxVhrrsOmnogFdGQDXnch1Q6S5OInWvJ6ZPf-p-QNbqrkiEvcC716W5DPbRgluuswcFsXNTt0VQIZLkgPnhRQamSa9wWdC7cswUiVIFeEkS_AvuU9PqWD27xcfGURyMcu0oy4sDhnXdfqM=" alt="Daily Life Connection by Esilasu" class="expl-img">
+                    
+                    <p style="margin-top: 15px;"><strong>Survival of Aquatic Life in Winter</strong><br>
+                    When lakes or oceans freeze in winter, ice forms only on the top surface. Since ice floats and creates an insulating layer, the water underneath stays liquid and warmer. This allows fish and other sea creatures to survive the cold winters.</p>
+                    
+                    <p style="margin-top: 15px;"><strong>Bursting Water Pipes</strong><br>
+                    Because water expands and takes up more space when it freezes into ice, it can exert immense pressure on closed containers. This is why water pipes sometimes burst in extremely cold weather if they freeze.</p>
+                    
+                    <p style="margin-top: 15px;"><strong>The Danger of Icebergs</strong><br>
+                    Since ice is only about 9% less dense than water, about 90% of an iceberg's volume stays underwater. This makes them highly dangerous for ships, as the visible part on the surface is just the "tip of the iceberg".</p>
+                </div>
+            </li>
+        </ul>
+    </div>
+
+    <div class="footer">
+        <p class="rgb-text">BY ABDURRAHMAN KARTAL AND MİKAİL KELEŞ</p>
+    </div>
+
+</body>
+</html>
